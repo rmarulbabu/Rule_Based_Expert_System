@@ -37,15 +37,13 @@ This project is for the Logical Reasoning topic "Rule-Based Expert System using 
 
 ## How to Run
 
-1. Make sure Python 3 is installed.
-2. Save the program as `backward_chaining.py`.
-3. Open a terminal in that folder and run:
+Make sure Python 3 is installed, open a terminal in this folder, and run:
 
-```
-python backward_chaining.py
+```bash
+python3 expert_system.py
 ```
 
-No extra libraries are needed.
+No extra libraries are needed. Run the tests with `python3 -m unittest`.
 
 ## How Backward Chaining Works in This Program
 

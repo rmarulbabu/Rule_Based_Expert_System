@@ -14,7 +14,10 @@ rules = [
 
 
 # Backward chaining function
-def prove(goal, level=0):
+def prove(goal, level=0, visiting=()):
+    if goal in visiting:
+        print("   " * level + "-> " + goal + " is part of a rule cycle. FALSE")
+        return False
     space = "   " * level          # for indentation
     print(space + "Trying to prove:", goal)
 
@@ -31,7 +34,7 @@ def prove(goal, level=0):
             # Step 3: prove every condition of the rule
             all_true = True
             for c in conditions:
-                if not prove(c, level + 1):
+                if not prove(c, level + 1, visiting + (goal,)):
                     all_true = False
                     break
 
@@ -44,30 +47,33 @@ def prove(goal, level=0):
     return False
 
 
-# Main program
-print("Facts:", facts)
-print("\nRules:")
-for i, (cond, res) in enumerate(rules, 1):
-    print("Rule " + str(i) + ": IF " + " AND ".join(cond) + " THEN " + res)
+def main():
+    print("Facts:", facts)
+    print("\nRules:")
+    for i, (cond, res) in enumerate(rules, 1):
+        print("Rule " + str(i) + ": IF " + " AND ".join(cond) + " THEN " + res)
 
-goal = "eligible_for_placement"
-print("\nGoal:", goal)
-print("-" * 50)
+    goal = "eligible_for_placement"
+    print("\nGoal:", goal)
+    print("-" * 50)
 
-result = prove(goal)
+    result = prove(goal)
 
-print("-" * 50)
-if result:
-    print("Conclusion: The student is ELIGIBLE FOR PLACEMENT.")
-else:
-    print("Conclusion: The student is NOT eligible for placement.")
+    print("-" * 50)
+    if result:
+        print("Conclusion: The student is ELIGIBLE FOR PLACEMENT.")
+    else:
+        print("Conclusion: The student is NOT eligible for placement.")
 
-# Testing another goal which will fail
-print("\n\nSecond Goal: needs_extra_practice")
-print("-" * 50)
-result2 = prove("needs_extra_practice")
-print("-" * 50)
-if result2:
-    print("Conclusion: The student NEEDS extra practice.")
-else:
-    print("Conclusion: The student does NOT need extra practice.")
+    # Testing another goal which will fail
+    print("\n\nSecond Goal: needs_extra_practice")
+    print("-" * 50)
+    result2 = prove("needs_extra_practice")
+    print("-" * 50)
+    if result2:
+        print("Conclusion: The student NEEDS extra practice.")
+    else:
+        print("Conclusion: The student does NOT need extra practice.")
+
+if __name__ == "__main__":
+    main()
